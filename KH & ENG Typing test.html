@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>KH & ENG Typing test</title>
+<meta name="claude:search" content="KH & ENG Typing test is a typing practice game in Khmer and English with stories about Cambodia such as Angkor Wat. Choose a level, then a language, then a time. Cute place and temple stickers (Angkor Wat, Bayon, Independence Monument, Wat Phnom, Ta Prohm, Royal Palace, Banteay Srei, floating village) run across the background. The home screen shows four levels: beginner, normal, everyday words and sentences. After choosing a level you pick 1 minute, 5 minutes, 15 minutes, 30 minutes or 1 hour, take the test, then see words per minute, accuracy and a progress chart. Keyboard guide on the first two levels. Aurora background. Sound effects, streak counter, confetti, countdown, weak keys report, daily goal, a 7-day daily results chart, share button and printable certificate.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Sans+Khmer:wght@400;700&display=swap">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg1:#fde7ef;--bg2:#e3e0ff;--bg3:#d4f1f4;--a1:#ffb3c7;--a2:#b9a8ff;--a3:#8fe3e0;
+  --panel:rgba(255,255,255,.82);--ink:#1e2a44;--mute:#56658a;--line:rgba(30,42,68,.16);
+  --accent:#4a5be0;--ok:#1b8a5a;--bad:#d6455d;--badbg:rgba(214,69,93,.16);--key:rgba(255,255,255,.9);--keyline:#aeb9d6;--float:rgba(74,91,224,.22);
+  --f1:#e8a0b4;--f2:#f2b880;--f3:#f1e08a;--f4:#9fd8a8;--f5:#9ccbe8;--f6:#b3a8ee;--f7:#e0a2e0;--f8:#a9dcd6;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg1:#120f2e;--bg2:#1a1446;--bg3:#0b2a3c;--a1:#7a2c8f;--a2:#3b4fd8;--a3:#0f9d9a;
+  --panel:rgba(20,24,52,.78);--ink:#e8ecfa;--mute:#a2aed0;--line:rgba(232,236,250,.18);
+  --accent:#8aa0ff;--ok:#5fd6a0;--bad:#ff8097;--badbg:rgba(255,128,151,.2);--key:rgba(42,52,92,.9);--keyline:#4a5784;--float:rgba(190,205,255,.2);color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg1:#120f2e;--bg2:#1a1446;--bg3:#0b2a3c;--a1:#7a2c8f;--a2:#3b4fd8;--a3:#0f9d9a;
+  --panel:rgba(20,24,52,.78);--ink:#e8ecfa;--mute:#a2aed0;--line:rgba(232,236,250,.18);
+  --accent:#8aa0ff;--ok:#5fd6a0;--bad:#ff8097;--badbg:rgba(255,128,151,.2);--key:rgba(42,52,92,.9);--keyline:#4a5784;--float:rgba(190,205,255,.2);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);min-height:100%}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.5 "Trebuchet MS","Noto Sans Khmer",system-ui,sans-serif;background:linear-gradient(160deg,var(--bg1),var(--bg2) 55%,var(--bg3));background-attachment:fixed}
+[hidden]{display:none!important}
+.sky{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.blob{position:absolute;width:55vmax;height:55vmax;border-radius:50%;filter:blur(70px);opacity:.75}
+.b1{background:var(--a1);left:-15vmax;top:-18vmax}.b2{background:var(--a2);right:-18vmax;top:12vh}.b3{background:var(--a3);left:20vw;bottom:-28vmax}
+.fl{position:absolute;bottom:-60px;font:700 2rem ui-monospace,Menlo,monospace;color:var(--float);border:2px solid var(--float);border-radius:10px;width:2.2em;height:2.2em;display:grid;place-items:center}
+@media (prefers-reduced-motion:no-preference){
+  .b1{animation:d1 26s ease-in-out infinite alternate}.b2{animation:d2 32s ease-in-out infinite alternate}.b3{animation:d1 38s ease-in-out infinite alternate-reverse}
+  .fl{animation:up linear infinite}.k{transition:background .1s,transform .1s}
+}
+@keyframes d1{to{transform:translate(12vw,10vh) scale(1.15)}}
+@keyframes d2{to{transform:translate(-14vw,-8vh) scale(.9)}}
+@keyframes up{from{transform:translateY(0) rotate(-8deg)}to{transform:translateY(-120vh) rotate(10deg)}}
+main{position:relative;z-index:1;max-width:880px;margin:0 auto;padding:22px 16px 48px}
+h1{font-size:clamp(2.1rem,8vw,3.4rem);margin:0;letter-spacing:-.02em;line-height:1.1;text-align:center}
+.sub{margin:6px 0 24px;color:var(--mute);text-align:center}
+.home{padding-top:6vh}
+.choices{display:grid;gap:12px;max-width:520px;margin:0 auto}
+.choices button,.times button{font:inherit;text-align:left;padding:14px 18px;border-radius:16px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;backdrop-filter:blur(12px)}
+.choices button:hover,.times button:hover{border-color:var(--accent)}
+.choices b{display:block;font-size:1.15rem}
+.choices span{color:var(--mute);font-size:.9rem}
+.times{display:grid;gap:10px;max-width:360px;margin:0 auto}
+.times button{text-align:center;font-size:1.1rem}
+h2.t{text-align:center;margin:0 0 4px;font-size:1.5rem}
+.back{display:block;margin:18px auto 0;font:inherit;background:none;border:none;color:var(--accent);cursor:pointer;text-decoration:underline}
+button:focus-visible,textarea:focus-visible,.stage:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.stats{display:flex;gap:10px;margin-bottom:12px}
+.stat{flex:1;background:var(--panel);border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;backdrop-filter:blur(10px)}
+.stat b{display:block;font-size:1.6rem;line-height:1.2}.stat span{color:var(--mute);font-size:.85rem}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;color:var(--mute)}
+.top button{font:inherit;background:none;border:none;color:var(--accent);cursor:pointer;text-decoration:underline}
+.stage{position:relative;background:var(--panel);border:1.5px solid var(--line);border-radius:16px;padding:22px 20px;cursor:text;backdrop-filter:blur(12px)}
+.text{font:1.5rem/2.1 ui-monospace,"SF Mono",Menlo,Consolas,monospace;word-break:break-word;min-height:4.4em}
+.text span{border-radius:4px;white-space:pre-wrap}
+.text .ok{color:var(--ok)}.text .bad{color:var(--bad);background:var(--badbg)}
+.text .cur{background:var(--accent);color:#fff}.text .todo{color:var(--mute)}
+.hint{margin:10px 0 0;color:var(--mute);font-size:.9rem}
+#cap{position:absolute;opacity:0;left:0;top:0;width:1px;height:1px}
+.kb{margin:18px auto 0;display:flex;flex-direction:column;gap:5px;align-items:center}
+.row{display:flex;gap:5px}
+.k{width:clamp(24px,7.4vw,52px);height:clamp(30px,8.4vw,48px);display:grid;place-items:center;border-radius:8px;border:1.5px solid var(--keyline);background:var(--key);font:600 .9rem ui-monospace,Menlo,monospace;text-transform:uppercase}
+.k.space{width:clamp(150px,45vw,300px)}.k.shift{width:clamp(44px,12vw,80px);font-size:.75rem}
+.k.next{background:var(--f);border-color:var(--ink);color:#1e2a44;transform:translateY(2px);box-shadow:0 0 0 3px var(--accent)}
+.k.next.shift{background:var(--accent);color:#fff}
+.finger{margin:8px 0 0;text-align:center;color:var(--mute);min-height:1.5em}
+.res{background:var(--panel);border:1.5px solid var(--line);border-radius:16px;padding:20px;backdrop-filter:blur(12px)}
+.res h2{margin:0;text-align:center;font-size:1.6rem}
+.stars{font-size:2rem;letter-spacing:4px;color:#e8a317;text-align:center}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}
+.chart{width:100%;height:auto;display:block}
+.legend{display:flex;gap:16px;justify-content:center;color:var(--mute);font-size:.9rem;margin:4px 0}
+.legend i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.note{color:var(--mute);text-align:center;margin:8px 0 0}
+.actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.actions button,.stop{font:inherit;padding:10px 18px;border-radius:10px;border:1.5px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+.actions button.alt{background:transparent;color:var(--accent)}
+.stop{background:transparent;color:var(--accent);margin-top:12px;padding:6px 12px;font-size:.9rem}
+@media (max-width:520px){.text{font-size:1.2rem}.stat b{font-size:1.3rem}}
+h1,.stat b,h2.t{font-family:'Baloo 2','Trebuchet MS','Noto Sans Khmer',system-ui,sans-serif}
+.tools{position:absolute;right:16px;top:14px;display:flex;gap:6px;z-index:2}
+.tools button{font-size:1.1rem;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--panel);cursor:pointer}
+.nameRow{display:flex;justify-content:center;margin:-10px 0 18px}
+.nameRow input{font:inherit;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);text-align:center;width:min(260px,100%)}
+.daily{max-width:520px;margin:22px auto 0;text-align:center;color:var(--mute);font-size:.92rem}
+.dbar{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin-bottom:4px}
+.dbar i{display:block;height:100%;width:0;background:var(--ok);transition:width .4s}
+.hb{display:flex;gap:6px;align-items:flex-end;height:110px;padding-top:18px;max-width:520px;margin:6px auto 0}
+.hbar{flex:1;background:var(--accent);border-radius:6px 6px 0 0;position:relative;min-height:6px}
+.hbar span{position:absolute;top:-17px;left:0;right:0;text-align:center;font-size:.72rem;color:var(--mute)}
+.streak{min-height:1.7em;text-align:center;font-weight:700;color:var(--accent);margin:-4px 0 8px}
+.count{position:fixed;inset:0;z-index:6;display:grid;place-items:center;font:800 min(40vw,220px)/1 'Baloo 2',sans-serif;color:var(--accent);background:rgba(20,20,40,.22);backdrop-filter:blur(3px)}
+#conf{position:fixed;inset:0;z-index:5;pointer-events:none}
+.st{display:inline-block}
+small.kh{display:block;font-size:.78em;font-weight:400;opacity:.9;line-height:1.4}
+.text.khm{font-family:'Noto Sans Khmer','Khmer OS',sans-serif;line-height:2.3}
+.stk{position:absolute;left:0;width:84px}
+.stk svg{display:block;width:100%;filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 5px 6px rgba(0,0,0,.25))}
+@media (prefers-reduced-motion:no-preference){.stk{animation:run linear infinite}.stk.r{animation-name:runr}.stk svg{animation:hop .7s ease-in-out infinite alternate}}
+@keyframes run{from{transform:translateX(-130px)}to{transform:translateX(calc(100vw + 130px))}}
+@keyframes runr{from{transform:translateX(calc(100vw + 130px))}to{transform:translateX(-130px)}}
+@keyframes hop{from{transform:translateY(0) rotate(-5deg)}to{transform:translateY(-14px) rotate(5deg)}}
+.homegrid{display:grid;gap:20px;align-items:start}
+.homegrid .choices{max-width:none;margin:0}
+.side .daily{max-width:none;margin:0 0 4px}
+.side #hist .res{margin:10px 0 0!important;max-width:none!important}
+@media (min-width:760px){.homegrid{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
+@media (prefers-reduced-motion:no-preference){.fade{animation:fin .35s ease both}.st{animation:pop .55s both}.count{animation:fin .2s}}
+@keyframes fin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.2) rotate(-30deg)}70%{transform:scale(1.3)}100%{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="sky" id="sky" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<main>
+  <div class="tools"><button id="snd" aria-label="Sound on or off">🔊</button><button id="thm" aria-label="Light or dark theme">🌓</button></div>
+  <section id="home" class="home">
+    <h1>KH &amp; ENG Typing test</h1>
+    <p class="sub" style="margin:-2px 0 6px;font-size:1.15rem">ការប្រឡងវាយអក្សរ ខ្មែរ និង អង់គ្លេស</p>
+    <p class="sub" id="welcome">Choose your level to start.</p>
+    <p class="sub" style="margin:-18px 0 22px">សូមជ្រើសរើសកម្រិតរបស់អ្នក ដើម្បីចាប់ផ្តើម</p>
+    <div class="nameRow"><input id="nm" maxlength="20" placeholder="Your name · ឈ្មោះរបស់អ្នក" aria-label="Your name"></div>
+    <div class="homegrid"><div class="choices" id="levels"></div><div class="side">
+    <div class="daily"><div class="dbar"><i id="dfill"></i></div><span id="dtext"></span></div>
+    <div id="hist"></div></div></div>
+  </section>
+
+  <section id="langScr" hidden>
+    <h2 class="t" id="langTitle"></h2>
+    <p class="sub">Choose language<br>ជ្រើសរើសភាសា</p>
+    <div class="times"><button id="langEn">English<small class="kh">អង់គ្លេស</small></button><button id="langKh">ខ្មែរ<small class="kh">Khmer</small></button></div>
+    <button class="back" id="backHome0">Back to home<small class="kh">ត្រឡប់ទៅទំព័រដើម</small></button>
+  </section>
+
+  <section id="timeScr" hidden>
+    <h2 class="t" id="timeTitle"></h2>
+    <p class="sub">How long do you want to type?</p>
+    <div class="times" id="times"></div>
+    <button class="back" id="backHome1">Back to home</button>
+  </section>
+
+  <section id="test" hidden>
+    <div class="top"><span id="testName"></span><button id="quit">Back to home</button></div>
+    <div class="stats">
+      <div class="stat"><b id="wpm">0</b><span>words per minute</span></div>
+      <div class="stat"><b id="acc">100%</b><span>accuracy</span></div>
+      <div class="stat"><b id="left">1:00</b><span>time left</span></div>
+    </div>
+    <div class="streak" id="streak"></div>
+    <div class="stage" id="stage" tabindex="0" aria-label="Typing area. Click here and start typing.">
+      <div class="text" id="text"></div>
+      <textarea id="cap" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Type here"></textarea>
+      <p class="hint" id="hint"></p>
+    </div>
+    <div id="kbBox"><div class="kb" id="kb" aria-hidden="true"></div><p class="finger" id="finger"></p></div>
+    <button class="stop" id="stop">Finish now</button>
+  </section>
+
+  <section id="result" hidden aria-live="polite">
+    <div class="res">
+      <h2 id="rtitle"></h2>
+      <div class="stars" id="stars"></div>
+      <div class="big">
+        <div class="stat"><b id="rwpm"></b><span>words per minute</span></div>
+        <div class="stat"><b id="racc"></b><span>accuracy</span></div>
+        <div class="stat"><b id="rtime"></b><span>time typed</span></div>
+        <div class="stat"><b id="rerr"></b><span>mistakes</span></div>
+      </div>
+      <div class="legend"><span><i style="background:var(--accent)"></i>Speed (words per minute)</span><span><i style="background:var(--ok)"></i>Accuracy (%)</span></div>
+      <div id="chart"></div>
+      <p class="note" id="rnote"></p>
+      <p class="note" id="rweak"></p>
+      <div class="actions"><button id="share" class="alt">Share</button><button id="cert" class="alt">Save certificate</button></div>
+      <div id="certBox"></div>
+      <div class="actions"><button id="again">Try again</button><button id="next" class="alt">Next</button><button id="home2" class="alt">Back to home</button></div>
+    </div>
+  </section>
+</main>
+<div class="count" id="count" hidden></div>
+<canvas id="conf"></canvas>
+<script>
+const KEYS='abcdefghijklmnopqrstuvwxyz;,./'.split('');
+const LEVELS=[
+ {id:'beginner',name:'Beginner',goal:8,kb:true,desc:'One or two letters at a time. Learn where every key is.'},
+ {id:'normal',name:'Normal',goal:15,kb:true,desc:'Short words, once or twice. Try not to look at your hands.',pool:'cat sun dog hat map pen cup bed sit run red big top fan jam leg box pig net bus kid ant egg owl fish moon tree book hand milk rain fire star road cake bird frog'},
+ {id:'everyday',name:'Everyday words',goal:25,kb:false,desc:'Longer common words, for people who already type.',pool:'water happy school friend family light green house music story phone river bread dream small world smile paper market morning teacher kitchen holiday garden country picture question strong people because between children'},
+ {id:'pro',name:'Sentences',goal:35,kb:false,desc:'Full sentences with capitals and punctuation. For the pros.',sentences:['The quick brown fox jumps over the lazy dog.','Practice a little every day, and you will get faster.','Where is the library? It is next to the market.','I like to drink tea, eat rice, and read a good book.','Slow and steady typing is better than fast mistakes.','Good morning! How are you today?','Our teacher said, "Always keep your eyes on the screen."','It rained all night, but the morning was bright and calm.']}
+];
+const TIMES=[[60,'1 minute','១ នាទី'],[300,'5 minutes','៥ នាទី'],[900,'15 minutes','១៥ នាទី'],[1800,'30 minutes','៣០ នាទី'],[3600,'1 hour','១ ម៉ោង']];
+const KN=['កម្រិតចាប់ផ្តើម','កម្រិតធម្មតា','ពាក្យប្រចាំថ្ងៃ','ប្រយោគ និង រឿង'];
+const KD=['វាយអក្សរមួយ ឬពីរម្តងៗ ដើម្បីចាំក្តារចុច','ពាក្យខ្លីៗ វាយម្តង ឬពីរដង','ពាក្យប្រចាំថ្ងៃ សម្រាប់អ្នកដែលចេះវាយរួច','ប្រយោគ និងរឿងអំពីកម្ពុជា សម្រាប់អ្នកជំនាញ'];
+LEVELS.forEach((l,i)=>{l.kn=KN[i];l.kd=KD[i]});
+LEVELS[3].name='Sentences & Story';LEVELS[3].desc='Sentences and stories about Cambodia. For the pros.';
+let lang='en',segs=[];
+const EN_T=['Angkor Wat is the largest temple in the world. King Suryavarman II built it in the twelfth century near Siem Reap. Its five towers look like lotus buds, and many people watch the sunrise there.','The Bayon temple has many towers with smiling stone faces. Some people say the faces show the kindness of the king. Visit early in the morning, when the light turns the stones gold.'];
+const KS=['ខ្ញុំស្រលាញ់ប្រទេសកម្ពុជា។','ថ្ងៃនេះអាកាសធាតុល្អណាស់។','សួស្តី តើអ្នកសុខសប្បាយជាទេ?'];
+const KT=['អង្គរវត្តជាប្រាសាទធំបំផុតក្នុងពិភពលោក។ ព្រះបាទសូរ្យវរ្ម័នទី២ បានសាងសង់វានៅសតវត្សទី១២ ក្បែរក្រុងសៀមរាប។','ប្រាសាទបាយ័នមានប៉មច្រើន ហើយមានមុខញញឹមធ្វើពីថ្ម។ មនុស្សចូលចិត្តមកមើលនៅពេលព្រឹក។'];
+const KHC='កខគឃងចឆជឈញដឋឌឍណតថទធនបផពភមយរលវសហឡអ'.split(''),KHV='ាិីុូេោ'.split('');
+const KW1='ឆ្កែ ឆ្មា ត្រី ទឹក ភ្លើង ផ្ទះ ផ្កា ភ្នំ មាន់ គោ បាយ ខែ ថ្ងៃ ដី ទា ស្រី ប្រុស ម្តាយ'.split(' ');
+const KW2='សាលា មិត្តភក្តិ គ្រួសារ ទីផ្សារ ព្រឹក ព្រះអាទិត្យ ទន្លេសាប ភាសាខ្មែរ ប្រទេស សៀវភៅ ទូរស័ព្ទ សប្បាយ ស្រលាញ់ កម្ពុជា ភ្នំពេញ អង្គរវត្ត'.split(' ');
+const KHT={'Try again':'ព្យាយាមម្តងទៀត','Next':'បន្ទាប់','Back to home':'ត្រឡប់ទៅទំព័រដើម','Share':'ចែករំលែក','Save certificate':'រក្សាទុកវិញ្ញាបនបត្រ','Finish now':'បញ្ចប់ឥឡូវនេះ','words per minute':'ពាក្យក្នុងមួយនាទី','accuracy':'ភាពត្រឹមត្រូវ','time left':'ពេលវេលានៅសល់','time typed':'ពេលវេលាដែលបានវាយ','mistakes':'កំហុស','How long do you want to type?':'តើអ្នកចង់វាយរយៈពេលប៉ុន្មាន?'};
+function tr(){document.querySelectorAll('button,span,p').forEach(e=>{const k=e.childNodes.length===1&&e.firstChild.nodeType===3&&KHT[e.textContent.trim()];if(k)e.insertAdjacentHTML('beforeend','<small class="kh">'+k+'</small>')})}
+function pro(s,t){return Math.random()<.5?rnd(t):s.slice().sort(()=>Math.random()-.5).slice(0,2).join(' ')}
+function chunkKh(){const o=[];
+  if(lv===0){for(let i=0;i<16;i++){let t=rnd(KHC);if(Math.random()<.5)t+=rnd(KHV);o.push(t)}return o.join(' ')}
+  if(lv===3)return pro(KS,KT);
+  const w=lv===1?KW1:KW2,n=lv===1?14:12;let p='';
+  while(o.length<n){const x=rnd(w);if(lv===1){const k=Math.random()<.5?2:1;for(let i=0;i<k;i++)o.push(x)}else if(x!==p){o.push(x);p=x}}
+  return o.slice(0,n).join(' ')}
+function seg(t){const o=[];let i=0;while(i<t.length){let j=i+1;if(lang==='kh'){while(j<t.length){const c=t.charCodeAt(j);if(t.charCodeAt(j-1)===0x17D2||(c>=0x17B6&&c<=0x17D3)||c===0x17DD||c===0x200C||c===0x200D)j++;else break}}o.push({s:i,e:j});i=j}return o}
+function setT(t){target=t;segs=seg(t)}
+const ROWS=['qwertyuiop','asdfghjkl;','zxcvbnm,./'];
+const FINGER={q:1,a:1,z:1,w:2,s:2,x:2,e:3,d:3,c:3,r:4,f:4,v:4,t:4,g:4,b:4,y:5,h:5,n:5,u:5,j:5,m:5,i:6,k:6,',':6,o:7,l:7,'.':7,p:8,';':8,'/':8,'1':1,"'":8};
+const FNAME={1:'left pinky',2:'left ring finger',3:'left middle finger',4:'left index finger',5:'right index finger',6:'right middle finger',7:'right ring finger',8:'right pinky'};
+const SHIFTED={'?':'/','!':'1',':':';','"':"'"};
+const $=id=>document.getElementById(id);
+let lv=0,dur=60,target='',typed='',started=0,total=0,errs=0,banked=0,done=false,timer=null,samples=[],lastS=0,cdIv=0,miss={},streak=0,weak=[],sOn=true,me='',hist=[],day={d:'',sec:0,c:false},sd={last:'',n:0},best={},lastRes={w:0,a:0,l:'',t:''};
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+function show(id){['home','langScr','timeScr','test','result'].forEach(s=>$(s).hidden=s!==id);const e=$(id);e.classList.remove('fade');void e.offsetWidth;e.classList.add('fade');window.scrollTo(0,0)}
+function goHome(){clearInterval(timer);clearInterval(cdIv);$('count').hidden=true;done=true;renderHome();show('home')}
+function chunk(){if(lang==='kh')return chunkKh();
+  const l=LEVELS[lv];
+  if(l.id==='beginner'){const o=[];for(let i=0;i<16;i++){const pk=()=>weak.length&&Math.random()<.4?rnd(weak):rnd(KEYS);let t=pk();if(Math.random()<.5)t+=pk();o.push(t)}return o.join(' ')}
+  if(l.id==='pro')return pro(l.sentences,EN_T);
+  const w=l.pool.split(' '),o=[];
+  if(l.id==='normal'){while(o.length<14){const x=rnd(w),n=Math.random()<.5?2:1;for(let i=0;i<n;i++)o.push(x)}return o.slice(0,14).join(' ')}
+  let p='';while(o.length<12){const x=rnd(w);if(x!==p){o.push(x);p=x}}return o.join(' ');
+}
+function buildKB(){
+  const kb=$('kb');kb.innerHTML='';
+  ROWS.forEach((r,i)=>{
+    const row=document.createElement('div');row.className='row';
+    if(i===2){const s=document.createElement('div');s.className='k shift';s.dataset.k='shift';s.textContent='shift';row.appendChild(s)}
+    for(const ch of r){const k=document.createElement('div');k.className='k';k.dataset.k=ch;k.textContent=ch;k.style.setProperty('--f','var(--f'+FINGER[ch]+')');row.appendChild(k)}
+    kb.appendChild(row)});
+  const sp=document.createElement('div');sp.className='row';
+  const s=document.createElement('div');s.className='k space';s.dataset.k=' ';s.textContent='space';s.style.setProperty('--f','var(--f5)');
+  sp.appendChild(s);kb.appendChild(sp);
+}
+function render(){
+  const t=$('text');t.innerHTML='';
+  for(const g of segs){
+    const s=document.createElement('span');s.textContent=target.slice(g.s,g.e);
+    s.className=typed.length>=g.e?(typed.slice(g.s,g.e)===target.slice(g.s,g.e)?'ok':'bad'):(typed.length>=g.s?'cur':'todo');
+    t.appendChild(s)}
+  if(LEVELS[lv].kb&&lang==='en')highlight();
+}
+function highlight(){
+  document.querySelectorAll('.k.next').forEach(k=>k.classList.remove('next'));
+  const c=target[typed.length];if(c===undefined)return;
+  let base=c.toLowerCase();const sh=c!==base||SHIFTED[c];if(SHIFTED[c])base=SHIFTED[c];
+  const el=document.querySelector('.k[data-k="'+CSS.escape(base)+'"]');if(el)el.classList.add('next');
+  if(sh){const s=document.querySelector('.k[data-k="shift"]');if(s)s.classList.add('next')}
+  const f=FINGER[base];
+  $('finger').textContent=c===' '?'Press the space bar with your thumb.':(f?'Press '+(sh?'Shift + ':'')+base+' with your '+FNAME[f]+'.':'');
+}
+const fmt=s=>{s=Math.max(0,Math.ceil(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),r=s%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(r).padStart(2,'0')};
+function good(){let n=banked;for(let i=0;i<typed.length;i++)if(typed[i]===target[i])n++;return n}
+const curWpm=()=>{const m=(Date.now()-started)/60000;return m>0.02?Math.round(good()/5/m):0};
+const curAcc=()=>total?Math.round((total-errs)/total*100):100;
+function stats(){
+  $('wpm').textContent=started?curWpm():0;$('acc').textContent=curAcc()+'%';
+  $('left').textContent=fmt(started?dur-(Date.now()-started)/1000:dur);
+}
+function startTest(){
+  const l=LEVELS[lv];
+  setT(chunk());typed='';started=0;total=0;errs=0;banked=0;done=false;samples=[];lastS=0;miss={};streak=0;$('streak').textContent='';clearInterval(timer);clearInterval(cdIv);
+  $('cap').value='';$('cap').disabled=false;
+  $('testName').textContent=l.name+' · '+TIMES.find(t=>t[0]===dur)[1];
+  $('kbBox').hidden=!(l.kb&&lang==='en');$('text').classList.toggle('khm',lang==='kh');
+  $('hint').textContent='Click here and type. The timer starts with your first key. Backspace fixes mistakes. · ចុចទីនេះ ហើយចាប់ផ្តើមវាយ។ ប្រើ Backspace ដើម្បីកែ។';
+  show('test');render();stats();countdown();
+}
+function tick(){
+  const el=(Date.now()-started)/1000,every=Math.max(1,Math.round(dur/40));
+  stats();
+  if(el-lastS>=every&&total>0){lastS=el;samples.push({t:el,w:curWpm(),a:curAcc()})}
+  if(el>=dur)finish();
+}
+function chartSVG(){
+  if(samples.length<2)return '<p class="note">Type a little longer to see your chart.</p>';
+  const W=640,H=240,L=40,R=40,T=14,B=30,pw=W-L-R,ph=H-T-B;
+  const maxT=samples[samples.length-1].t,maxW=Math.max(10,Math.ceil(Math.max(...samples.map(s=>s.w))/10)*10);
+  const x=t=>L+t/maxT*pw,yw=v=>T+ph-v/maxW*ph,ya=v=>T+ph-v/100*ph;
+  let g='';
+  for(let i=0;i<=4;i++){const yy=T+ph*i/4;
+    g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+yy+'" y2="'+yy+'" stroke="var(--line)"/>';
+    g+='<text x="'+(L-6)+'" y="'+(yy+4)+'" text-anchor="end" font-size="11" fill="var(--accent)">'+Math.round(maxW*(4-i)/4)+'</text>';
+    g+='<text x="'+(W-R+6)+'" y="'+(yy+4)+'" font-size="11" fill="var(--ok)">'+(100-i*25)+'</text>'}
+  for(let i=0;i<=4;i++){const t=maxT*i/4;g+='<text x="'+x(t)+'" y="'+(H-8)+'" text-anchor="middle" font-size="11" fill="var(--mute)">'+fmt(t)+'</text>'}
+  const pts=f=>samples.map(s=>x(s.t).toFixed(1)+','+f(s).toFixed(1)).join(' ');
+  return '<svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Chart of speed and accuracy over time">'+g+
+   '<polyline points="'+pts(s=>ya(s.a))+'" fill="none" stroke="var(--ok)" stroke-width="2.5" stroke-linejoin="round"/>'+
+   '<polyline points="'+pts(s=>yw(s.w))+'" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round"/></svg>';
+}
+function finish(){
+  if(done)return;done=true;clearInterval(timer);
+  const l=LEVELS[lv],el=Math.min(dur,(Date.now()-started)/1000),w=curWpm(),a=curAcc();
+  if(total>0)samples.push({t:Math.max(el,samples.length?samples[samples.length-1].t+.1:el),w:w,a:a});
+  const stars=total<5?0:(a>=80?1:0)+(a>=95?1:0)+(w>=l.goal&&a>=90?1:0);
+  $('rtitle').textContent=stars===3?'Excellent! · ល្អប្រសើរណាស់!':stars>=1?'Well done! · ធ្វើបានល្អ!':'Keep practicing · បន្តហាត់ទៀត';
+  $('stars').innerHTML=[0,1,2].map(i=>'<span class="st" style="animation-delay:'+i*.25+'s">'+(i<stars?'★':'☆')+'</span>').join('');
+  $('rwpm').textContent=w;$('racc').textContent=a+'%';$('rtime').textContent=fmt(el);$('rerr').textContent=errs;
+  $('chart').innerHTML=chartSVG();
+  $('share').innerHTML='Share<small class="kh">ចែករំលែក</small>';$('certBox').innerHTML='';
+  const bk=l.id+'-'+dur+'-'+lang,pb=best[bk]||0,isBest=total>=5&&w>pb;
+  if(isBest){best[bk]=w;sv('sc-best',best)}
+  if(total>=5){hist.push({w:w,a:a,l:l.name,d:new Date().toLocaleDateString('sv')});hist=hist.slice(-300);sv('sc-hist',hist);addDay(el)}
+  const ws=Object.entries(miss).filter(e=>e[0]!==' ').sort((x,y)=>y[1]-x[1]).slice(0,3).map(e=>e[0]);
+  weak=ws;
+  $('rweak').textContent=(isBest?'New best speed! · ល្បឿនល្អបំផុតថ្មី! ':(pb?'Your best here: '+pb+' words per minute. ':''))+(ws.length?'Most mistakes on · កំហុសច្រើនបំផុត: '+ws.join(', ')+'.'+(l.id==='beginner'?' Try again to practice these keys more.':''):'No mistakes on any key. Great!');
+  if(stars===3||isBest){burst(120);beep(523,.15);setTimeout(()=>beep(659,.15),150);setTimeout(()=>beep(784,.3),300)}
+  lastRes={w:w,a:a,l:l.name,t:fmt(el)};
+  $('rnote').textContent=l.name+': goal is '+l.goal+' words per minute at 90% accuracy or better.';
+  $('next').hidden=lv>=LEVELS.length-1;
+  show('result');
+}
+$('cap').addEventListener('input',e=>{
+  if(done)return;
+  let v=e.target.value.replace(/\n/g,'');if(v.length>target.length)v=v.slice(0,target.length);
+  if(!started&&v.length){started=Date.now();timer=setInterval(tick,250);$('hint').textContent='Keep going. Accuracy matters more than speed.'}
+  for(let i=typed.length;i<v.length;i++){total++;if(v[i]!==target[i]){errs++;miss[target[i]]=(miss[target[i]]||0)+1;streak=0;beep(150,.12,'square')}else{streak++;beep(660+Math.min(streak,20)*12,.04);if([10,25,50,100].includes(streak))burst(30)}}
+  showStreak();
+  typed=v;
+  if(typed.length===target.length){banked=good();setT(chunk());typed='';v=''}
+  e.target.value=v;render();stats();
+});
+$('stage').addEventListener('click',()=>$('cap').focus());
+$('stop').onclick=()=>{if(started&&total>0)finish()};
+$('quit').onclick=goHome;$('backHome1').onclick=goHome;$('home2').onclick=goHome;
+$('again').onclick=startTest;
+$('next').onclick=()=>{lv=Math.min(lv+1,LEVELS.length-1);startTest()};
+LEVELS.forEach((l,i)=>{const b=document.createElement('button');b.innerHTML='<b>'+l.name+'<small class="kh">'+l.kn+'</small></b><span>'+l.desc+'<br>'+l.kd+'</span>';
+  b.onclick=()=>{lv=i;$('langTitle').textContent=l.name+' · '+l.kn;show('langScr')};$('levels').appendChild(b)});
+$('langEn').onclick=()=>{lang='en';toTime()};$('langKh').onclick=()=>{lang='kh';toTime()};$('backHome0').onclick=goHome;
+function toTime(){$('timeTitle').textContent=LEVELS[lv].name+' · '+(lang==='kh'?'ខ្មែរ':'English');show('timeScr')}
+TIMES.forEach(([s,n,k])=>{const b=document.createElement('button');b.innerHTML=n+'<small class="kh">'+k+'</small>';b.onclick=()=>{dur=s;startTest()};$('times').appendChild(b)});
+const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let ac=null;
+function beep(f,d,t){if(!sOn)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),g=ac.createGain();o.type=t||'sine';o.frequency.value=f;g.gain.value=.06;o.connect(g);g.connect(ac.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.stop(ac.currentTime+d)}catch(e){}}
+function countdown(){const c=$('count');$('cap').disabled=true;let n=3;c.hidden=false;c.textContent=n;beep(440,.1);clearInterval(cdIv);cdIv=setInterval(()=>{n--;if(n>0){c.textContent=n;beep(440,.1)}else{clearInterval(cdIv);c.hidden=true;beep(880,.2);$('cap').disabled=false;$('cap').focus({preventScroll:true})}},800)}
+function showStreak(){$('streak').textContent=streak>=3?'🔥 '+streak+' in a row · ជាប់គ្នា'+([10,25,50,100].includes(streak)?'. Amazing!':''):''}
+const cv=$('conf'),cx=cv.getContext('2d');let ps=[],raf=0;
+function burst(n){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;cv.width=innerWidth;cv.height=innerHeight;for(let i=0;i<n;i++)ps.push({x:innerWidth/2,y:innerHeight*.35,vx:(Math.random()-.5)*14,vy:Math.random()*-12-2,r:4+Math.random()*5,c:'hsl('+Math.random()*360+',85%,60%)',a:1});if(!raf)raf=requestAnimationFrame(step)}
+function step(){cx.clearRect(0,0,cv.width,cv.height);ps=ps.filter(p=>p.a>.02);for(const p of ps){p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.a-=.012;cx.globalAlpha=p.a;cx.fillStyle=p.c;cx.fillRect(p.x,p.y,p.r,p.r*.6)}raf=ps.length?requestAnimationFrame(step):0;if(!raf)cx.clearRect(0,0,cv.width,cv.height)}
+function addDay(s){const t=new Date().toLocaleDateString('sv');if(day.d!==t)day={d:t,sec:0,c:false};day.sec+=s;if(day.sec>=300&&!day.c){day.c=true;const y=new Date(Date.now()-864e5).toLocaleDateString('sv');sd={last:t,n:sd.last===y?sd.n+1:(sd.last===t?sd.n:1)};sv('sc-sd',sd)}sv('sc-day',day)}
+function renderHome(){const t=new Date().toLocaleDateString('sv'),y=new Date(Date.now()-864e5).toLocaleDateString('sv'),sec=day.d===t?day.sec:0;
+  $('welcome').textContent=me?'Welcome, '+me+'! Choose your level.':'Choose your level to start.';
+  $('dfill').style.width=Math.min(100,sec/3)+'%';
+  $('dtext').textContent='Daily goal: '+Math.min(5,Math.floor(sec/60))+' of 5 minutes · គោលដៅប្រចាំថ្ងៃ '+Math.min(5,Math.floor(sec/60))+'/5 នាទី'+((sd.last===t||sd.last===y)&&sd.n?' · '+sd.n+' day streak 🔥':'');
+  const days=[];for(let i=6;i>=0;i--){const dt=new Date(Date.now()-i*864e5);days.push({k:dt.toLocaleDateString('sv'),lb:dt.toLocaleDateString(undefined,{weekday:'short'})})}
+  const dd=days.map(x=>{const r=hist.filter(h=>h.d===x.k);return{lb:x.lb,n:r.length,w:r.length?Math.round(r.reduce((q,h)=>q+h.w,0)/r.length):0,a:r.length?Math.round(r.reduce((q,h)=>q+h.a,0)/r.length):0}});
+  const mw=Math.max(10,Math.ceil(Math.max(...dd.map(d=>d.w))/10)*10),W=520,H=210,L=34,R=34,T=16,B=44,pw=W-L-R,ph=H-T-B,bw=pw/7;
+  let s='';
+  for(let i=0;i<=4;i++){const yy=T+ph*i/4;s+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+yy+'" y2="'+yy+'" stroke="var(--line)"/><text x="'+(L-5)+'" y="'+(yy+4)+'" text-anchor="end" font-size="10" fill="var(--accent)">'+Math.round(mw*(4-i)/4)+'</text><text x="'+(W-R+5)+'" y="'+(yy+4)+'" font-size="10" fill="var(--ok)">'+(100-i*25)+'</text>'}
+  dd.forEach((d,i)=>{const mx2=L+bw*i+bw/2,h=d.w/mw*ph;
+    if(d.n)s+='<rect x="'+(mx2-bw*.3)+'" y="'+(T+ph-h)+'" width="'+bw*.6+'" height="'+h+'" rx="6" fill="var(--accent)" opacity=".85"/><text x="'+mx2+'" y="'+(T+ph-h-4)+'" text-anchor="middle" font-size="11" fill="var(--ink)">'+d.w+'</text>';
+    s+='<text x="'+mx2+'" y="'+(H-24)+'" text-anchor="middle" font-size="11" fill="var(--mute)">'+d.lb+'</text><text x="'+mx2+'" y="'+(H-10)+'" text-anchor="middle" font-size="10" fill="var(--mute)">'+(d.n?d.n+(d.n>1?' tests':' test'):'-')+'</text>'});
+  const ap=dd.map((d,i)=>d.n?[L+bw*i+bw/2,T+ph-d.a/100*ph]:null).filter(Boolean);
+  if(ap.length>1)s+='<polyline points="'+ap.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="var(--ok)" stroke-width="2.5"/>';
+  s+=ap.map(p=>'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="4" fill="var(--ok)"/>').join('');
+  $('hist').innerHTML='<div class="res" style="max-width:520px;margin:18px auto 0"><p class="note" style="margin:0 0 6px">Your daily results (last 7 days) · លទ្ធផលប្រចាំថ្ងៃ (៧ ថ្ងៃ)</p>'+('<div class="legend"><span><i style="background:var(--accent)"></i>Average speed (words per minute)</span><span><i style="background:var(--ok)"></i>Accuracy (%)</span></div><svg class="chart" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Daily typing results for the last 7 days">'+s+'</svg>'+(dd.some(d=>d.n)?'':'<p class="note">No tests yet. Take a test and your results will appear on the chart.</p>'))+'</div>'}
+$('snd').onclick=()=>{sOn=!sOn;sv('sc-snd',sOn?'on':'off');$('snd').textContent=sOn?'🔊':'🔇';beep(600,.08)};
+$('thm').onclick=()=>{const d=document.documentElement,cur=d.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'),n=cur==='dark'?'light':'dark';d.dataset.theme=n;sv('sc-theme',n)};
+$('nm').oninput=e=>{me=e.target.value.trim().slice(0,20);sv('sc-name',me);$('welcome').textContent=me?'Welcome, '+me+'! Choose your level.':'Choose your level to start.'};
+$('share').onclick=async()=>{const t='I typed '+lastRes.w+' words per minute with '+lastRes.a+'% accuracy on KH & ENG Typing test!';try{if(navigator.share)await navigator.share({title:'KH & ENG Typing test',text:t,url:location.href});else{await navigator.clipboard.writeText(t+' '+location.href);$('share').textContent='Copied!'}}catch(e){$('rweak').textContent=t}};
+$('cert').onclick=()=>{const c=document.createElement('canvas');c.width=1000;c.height=700;const g=c.getContext('2d');const gr=g.createLinearGradient(0,0,1000,700);gr.addColorStop(0,'#fde7ef');gr.addColorStop(.5,'#e3e0ff');gr.addColorStop(1,'#d4f1f4');g.fillStyle=gr;g.fillRect(0,0,1000,700);g.strokeStyle='#4a5be0';g.lineWidth=8;g.strokeRect(30,30,940,640);g.lineWidth=2;g.strokeRect(46,46,908,608);g.fillStyle='#1e2a44';g.textAlign='center';
+  g.font='700 54px Baloo 2,Trebuchet MS,sans-serif';g.fillText('KH & ENG Typing test',500,150);g.font='28px Trebuchet MS,sans-serif';g.fillText('Certificate of Achievement',500,205);g.fillText('This is proudly given to',500,290);
+  g.font='700 64px Baloo 2,Trebuchet MS,sans-serif';g.fillStyle='#4a5be0';g.fillText(me||'Typing Star',500,380);g.fillStyle='#1e2a44';g.font='30px Trebuchet MS,sans-serif';g.fillText(lastRes.l+' level · '+lastRes.t,500,450);
+  g.font='700 40px Trebuchet MS,sans-serif';g.fillText(lastRes.w+' words per minute · '+lastRes.a+'% accuracy',500,520);g.font='26px Trebuchet MS,sans-serif';g.fillText(new Date().toLocaleDateString(undefined,{dateStyle:'long'}),500,600);
+  const im=document.createElement('img');im.src=c.toDataURL('image/png');im.alt='Certificate';im.style.cssText='width:100%;border-radius:12px;margin-top:14px';$('certBox').innerHTML='<p class="note">Right-click or long-press the picture to save it.</p>';$('certBox').appendChild(im)};
+const sky=$('sky');
+for(let i=0;i<0;i++){const d=document.createElement('div');d.className='fl';d.textContent=KEYS[Math.floor(Math.random()*26)].toUpperCase();
+  d.style.left=(Math.random()*95)+'%';d.style.animationDuration=(28+Math.random()*40)+'s';d.style.animationDelay=(-Math.random()*40)+'s';
+  d.style.fontSize=(1+Math.random()*1.2)+'rem';sky.appendChild(d)}
+const SVGS=[`<svg viewBox='0 0 120 100'><path d='M52 64V40Q60 6 68 40V64Z' fill='#e0a56b'/><path d='M34 64V50Q40 26 46 50V64Z M74 64V50Q80 26 86 50V64Z' fill='#e0a56b'/><path d='M20 64V56Q24 42 28 56V64Z M92 64V56Q96 42 100 56V64Z' fill='#e0a56b'/><rect x='14' y='62' width='92' height='22' rx='6' fill='#f0c48f'/><rect x='6' y='82' width='108' height='12' rx='6' fill='#d99a5e'/><circle cx='46' cy='72' r='3' fill='#3b2a1a'/><circle cx='74' cy='72' r='3' fill='#3b2a1a'/><path d='M54 76Q60 82 66 76' stroke='#3b2a1a' stroke-width='2.4' fill='none' stroke-linecap='round'/><circle cx='38' cy='77' r='3.4' fill='#ff9db1'/><circle cx='82' cy='77' r='3.4' fill='#ff9db1'/></svg>`,`<svg viewBox='0 0 120 100'><path d='M38 30Q60 -2 82 30Z' fill='#b9936a'/><rect x='30' y='28' width='60' height='62' rx='14' fill='#d7b88c'/><rect x='24' y='84' width='72' height='10' rx='5' fill='#b9936a'/><path d='M42 52Q48 45 54 52M66 52Q72 45 78 52' stroke='#3b2a1a' stroke-width='3' fill='none' stroke-linecap='round'/><path d='M46 68Q60 80 74 68' stroke='#3b2a1a' stroke-width='3' fill='none' stroke-linecap='round'/><circle cx='40' cy='62' r='4' fill='#ff9db1'/><circle cx='80' cy='62' r='4' fill='#ff9db1'/></svg>`];
+const F=(x,y)=>`<circle cx='${x-12}' cy='${y}' r='3' fill='#3b2a1a'/><circle cx='${x+12}' cy='${y}' r='3' fill='#3b2a1a'/><path d='M${x-6} ${y+4}Q${x} ${y+10} ${x+6} ${y+4}' stroke='#3b2a1a' stroke-width='2.4' fill='none' stroke-linecap='round'/><circle cx='${x-20}' cy='${y+5}' r='3.4' fill='#ff9db1'/><circle cx='${x+20}' cy='${y+5}' r='3.4' fill='#ff9db1'/>`;
+SVGS.push(
+`<svg viewBox='0 0 120 100'><path d='M60 4Q64 14 62 22H58Q56 14 60 4Z' fill='#d9804f'/><path d='M44 40Q60 18 76 40V50H44Z' fill='#e89a63'/><path d='M40 50H80V62H40Z' fill='#f0b07a'/><path d='M34 62H86V74H34Z' fill='#e89a63'/><rect x='24' y='74' width='72' height='20' rx='5' fill='#f0b07a'/>${F(60,80)}</svg>`,
+`<svg viewBox='0 0 120 100'><path d='M4 94Q20 52 60 52Q100 52 116 94Z' fill='#8fd18a'/><path d='M52 52V40H68V52Z' fill='#fff3dd'/><path d='M54 40Q60 14 66 40Z' fill='#f2c46d'/><rect x='56' y='6' width='8' height='12' rx='3' fill='#f2c46d'/>${F(60,74)}</svg>`,
+`<svg viewBox='0 0 120 100'><circle cx='46' cy='28' r='20' fill='#6fbf73'/><circle cx='72' cy='24' r='18' fill='#58b068'/><path d='M58 40V56' stroke='#8a6a4a' stroke-width='7' stroke-linecap='round'/><rect x='20' y='54' width='80' height='40' rx='8' fill='#c9b99a'/><path d='M96 60Q108 74 98 92M24 60Q12 76 22 92' stroke='#8a6a4a' stroke-width='5' fill='none' stroke-linecap='round'/>${F(60,74)}</svg>`,
+`<svg viewBox='0 0 120 100'><path d='M60 2L68 40H52Z' fill='#f2c46d'/><path d='M30 60L50 38H70L90 60Z' fill='#e0723f'/><path d='M22 66L40 50H80L98 66Z' fill='#f2c46d'/><rect x='30' y='64' width='60' height='30' rx='4' fill='#fff1d6'/>${F(60,78)}</svg>`,
+`<svg viewBox='0 0 120 100'><path d='M50 62V42Q60 18 70 42V62Z' fill='#e7a0a0'/><path d='M30 62V50Q36 32 42 50V62Z M78 62V50Q84 32 90 50V62Z' fill='#e7a0a0'/><rect x='18' y='60' width='84' height='34' rx='6' fill='#f3b8b0'/>${F(60,76)}</svg>`,
+`<svg viewBox='0 0 120 100'><path d='M30 50L60 24L90 50Z' fill='#d9804f'/><rect x='38' y='50' width='44' height='28' fill='#f6d8a8'/><path d='M8 82Q30 72 60 82T112 82V96H8Z' fill='#6ec1e4'/>${F(60,62)}</svg>`);
+for(let i=0;i<10;i++){const d=document.createElement('div');d.className='stk'+(i%3===2?' r':'');d.innerHTML=SVGS[i%SVGS.length];d.style.bottom=(2+Math.random()*60)+'%';d.style.width=(60+Math.random()*50)+'px';d.style.animationDuration=(24+Math.random()*30)+'s';d.style.animationDelay=(-Math.random()*40)+'s';d.firstChild.style.animationDelay=(-Math.random())+'s';sky.appendChild(d)}
+me=ld('sc-name','');sOn=ld('sc-snd','on')==='on';hist=ld('sc-hist',[]);day=ld('sc-day',day);sd=ld('sc-sd',sd);best=ld('sc-best',best);
+const th=ld('sc-theme','');if(th)document.documentElement.dataset.theme=th;
+$('snd').textContent=sOn?'🔊':'🔇';$('nm').value=me;
+buildKB();renderHome();tr();
+</script>
+</body>
+</html>
